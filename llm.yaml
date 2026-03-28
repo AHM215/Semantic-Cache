@@ -1,0 +1,34 @@
+model_list:
+  - model_name: llama3.2
+    litellm_params:
+      model: ollama/llama3.2
+      api_base: http://localhost:11434
+
+  - model_name: qwen3
+    litellm_params:
+      model: ollama/qwen3:4b
+      api_base: http://localhost:11434
+
+  - model_name: gpt-oss-20b
+    litellm_params:
+      model: openrouter/openai/gpt-oss-20b:free
+  - model_name: gemma-3-27b-it
+    litellm_params:
+      model: openrouter/google/gemma-3-27b-it:free
+
+role_aliases:
+  analysis_model: llama3.2    # Query decomposition, response synthesis
+  research_model: qwen3       # Research agent (ReAct)
+  evaluator_model: gpt-oss-20b   # LLM-based cache reranking
+
+# Evaluator configuration for cache candidate validation
+evaluator:
+  type: cross_encoder  # Options: "cross_encoder", "llm"
+  
+  cross_encoder:
+    model: Alibaba-NLP/gte-reranker-modernbert-base
+    threshold: 0.7  # Minimum similarity score for cache hit (0.0-1.0)
+    
+  llm:
+    threshold: 0.8  # Minimum score for cache hit (0.0-1.0)
+    batch_size: 5   # Batch size for LLM API calls
